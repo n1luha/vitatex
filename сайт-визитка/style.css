@@ -1,0 +1,375 @@
+:root {
+    --primary: #59416A;
+    --accent: #E94283;
+    --text: #111;
+    --light: #6e6e6e;
+    --bg: #ffffff;
+    --soft: #f6f6f8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* loader */
+.loader {
+    position: fixed;
+    inset: 0;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity .8s;
+}
+
+.loader-logo {
+    font-size: 40px;
+    font-weight: 600;
+    color: var(--primary);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: .3; }
+    50% { opacity: 1; }
+    100% { opacity: .3; }
+}
+
+/* nav */
+.nav {
+    position: fixed;
+    width: 100%;
+    background: white;
+    border-bottom: 1px solid #eee;
+    z-index: 100;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.logo-img {
+    height: 60px;
+    width: auto;
+}
+
+.logo-text {
+    display: inline;
+    font-size: 40px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--light);
+    transition: color 0.3s;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.nav-phone {
+    font-weight: 600;
+    color: var(--primary);
+    cursor: pointer;
+    padding: 8px 20px;
+    border: 2px solid var(--accent);
+    border-radius: 30px;
+    transition: all 0.3s;
+    font-size: 16px;
+}
+
+.nav-phone:hover {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+
+.nav-phone.copied {
+    background: #59416A;
+    border-color: #59416A;
+    color: white !important;
+}
+
+/* hero */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    background: linear-gradient(140deg, #59416A, #2e2036);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 8vw, 64px);
+    line-height: 1.1;
+    margin-bottom: 20px;
+    margin-top: 100px;
+}
+
+.hero p {
+    font-size: clamp(18px, 4vw, 22px);
+    opacity: .8;
+    margin-bottom: 40px;
+}
+
+.hero-button {
+    background: var(--accent);
+    border: none;
+    padding: 18px 36px;
+    border-radius: 40px;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.hero-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(233, 66, 131, 0.3);
+}
+
+#grid {
+    position: absolute;
+    inset: 0;
+    opacity: .25;
+}
+
+/* sections */
+.section {
+    padding: 70px 20px;
+}
+
+.section.light {
+    background: var(--soft);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h2 {
+    font-size: clamp(32px, 5vw, 40px);
+    margin-bottom: 40px;
+    color: var(--primary);
+    position: relative;
+    display: inline-block;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: var(--accent);
+}
+
+.lead {
+    font-size: 18px;
+    max-width: 700px;
+    line-height: 1.8;
+}
+
+/* catalog grid */
+.grid, 
+.advantages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.grid {
+    margin-top: 40px;
+}
+
+.advantages-grid {
+    margin-top: 50px;
+}
+
+.card,
+.advantage-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover,
+.advantage-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(89, 65, 106, 0.1);
+}
+
+.card h3,
+.advantage-card h3 {
+    color: var(--primary);
+    margin-bottom: 15px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.card p,
+.advantage-card p {
+    color: var(--light);
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+/* advantages specific */
+.advantage-icon {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+/* contacts */
+#contacts p {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: var(--light);
+}
+
+/* footer */
+.footer {
+    background: var(--primary);
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+/* ===== МОБИЛЬНАЯ ВЕРСИЯ ===== */
+@media (max-width: 768px) {
+    .nav-container {
+        flex-wrap: nowrap;
+        padding: 15px 20px;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .logo {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+        flex-shrink: 0;
+    }
+    
+    .logo-text {
+        display: none;
+    }
+    
+    .nav-links {
+        display: flex;
+        flex: 1;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 15px;
+        margin: 0;
+    }
+    
+    .nav-links a {
+        font-size: 14px;
+        white-space: nowrap;
+    }
+    
+    .nav-phone {
+        display: none;
+    }
+    
+    .section {
+        padding: 70px 20px;
+    }
+    
+    h2 {
+        font-size: 32px;
+        margin-bottom: 40px;
+    }
+    
+    .grid,
+    .advantages-grid {
+        grid-template-columns: 1fr;
+        margin-top: 40px;
+    }
+    
+    .grid {
+        margin-top: 40px;
+    }
+    
+    .advantages-grid {
+        margin-top: 40px;
+    }
+    
+    .card,
+    .advantage-card {
+        padding: 30px;
+    }
+    
+    #contacts p {
+        font-size: 20px;
+        margin-bottom: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-links {
+        gap: 10px;
+    }
+    
+    .nav-links a {
+        font-size: 13px;
+    }
+    
+    .logo-img {
+        height: 50px;
+        width: auto;
+    }
+    
+    .section {
+        padding: 60px 20px;
+    }
+}
